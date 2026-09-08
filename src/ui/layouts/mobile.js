@@ -231,7 +231,7 @@ const STYLES = css`
   ncrs-mobile-drawer {
     --base-opacity: 0.25;
     --base-blur: 1px;
-    --drawer-height: 23rem;
+    --drawer-height: 25rem;
   }
   
   ncrs-tools-part-toggles {
@@ -323,7 +323,7 @@ const STYLES = css`
   #layers .button {
     padding: 0.25rem;
     padding-bottom: 0px;
-    background-color: #13131599;
+    background-color: #131315dd;
     border-left: 1px solid #1f2025;
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
@@ -332,7 +332,6 @@ const STYLES = css`
   @-moz-document url-prefix() {
     #layers .button {
       backdrop-filter: none;
-      background-color: #131315dd;
     }
   }
 
@@ -392,7 +391,7 @@ const STYLES = css`
     width: 100%;
     padding: 0rem 0.5rem;
     box-sizing: border-box;
-    background-color: #1f2025dd;
+    background-color: #1f2025f4;
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     z-index: 1;
@@ -407,7 +406,6 @@ const STYLES = css`
 
   @-moz-document url-prefix() {
     #tool-config {
-      background-color: #1f2025f4;
       backdrop-filter: none;
     }
   }
@@ -449,6 +447,21 @@ const STYLES = css`
   .label-sm {
     margin-top: -0.5rem;
     margin-bottom: 0.25rem;
+  }
+
+  .label-xs {
+    color: rgb(134, 137, 139, 0.8);
+    margin-top: -0.75rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .label-eyedropper {
+    margin-top: -1rem;
+    transform: translateX(-4px);
+  }
+
+  .label-menu {
+    margin-bottom: -0.25rem;
   }
 
   ncrs-button {
@@ -505,6 +518,39 @@ const STYLES = css`
 
   #top .center * {
     pointer-events: auto;
+  }
+
+  #warningPopup {
+    position: absolute;
+    pointer-events: none;
+    top: calc(50% - 0.5rem);
+    bottom: 0px;
+    left: 0px;
+    right: 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+  }
+
+  #warningPopup > div {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(0.25rem);
+    color: white;
+    animation: fadeOut 1.5s ease-out;
+    opacity: 0;
+    padding: 0.25rem;
+    border-radius: 0.125rem;
+  }
+
+  #warningPopup > div:nth-child(n + 4) {
+    display: none;
+  }
+
+  @keyframes fadeOut {
+    0% { opacity: 1; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
   }
 `;
 
@@ -594,12 +640,27 @@ class NCRSUIMobileLayout extends BaseLayout {
     }
   }
 
+  displayWarningPopup(message) {
+    const warning = document.createElement("div");
+    warning.innerText = message;
+
+    this.renderRoot.getElementById("warningPopup").prepend(warning);
+
+    setTimeout(() => {
+      warning.remove();
+    }, 2000);
+  }
+
   render() {
     const eyedropper = this.editor.config.get("pick-color", false);
     let projectsCount = this._projectsCount;
 
     if (projectsCount > 99) {
       projectsCount = "∞";
+    }
+
+    function preventTouch(event) {
+      event.preventDefault();
     }
 
     return html`
@@ -630,6 +691,7 @@ class NCRSUIMobileLayout extends BaseLayout {
         <div id="editor">
           ${this.editor}
           ${this.warningManager}
+          <div id="warningPopup"></div>
           <div id="layers">
             <div class="main">
               <div class="button">
@@ -655,16 +717,23 @@ class NCRSUIMobileLayout extends BaseLayout {
               ${this.toolSet}
             </div>
             <div class="container">
-              <button id="config-button" class="side-button" @click=${this._showConfigDrawer} title="Open config drawer">
+              <button id="config-button" class="side-button" @touchmove=${preventTouch} @click=${this._showConfigDrawer} title="Open config drawer">
+                <p class="label label-xs label-menu">Menu</p>
                 <ncrs-icon icon="menu" color="var(--icon-color)"></ncrs-icon>
               </button>
-              <div id="color-button-rainbow">
-                <button id="color-button" @click=${this._showColorDrawer} title="Open color drawer"></button>
+              <div>
+                <p class="label label-xs">Color</p>
+                <div id="color-button-rainbow">
+                  <button id="color-button" @touchmove=${preventTouch} @click=${this._showColorDrawer} title="Open color drawer"></button>
+                </div>
               </div>
-              <ncrs-toggle ?toggled=${eyedropper} @click=${this._toggleEyedropper} class="side-button side-right">
-                <ncrs-icon slot="off" icon="eyedropper" color="var(--icon-color)"></ncrs-icon>
-                <ncrs-icon slot="on" icon="eyedropper" color="var(--icon-color-active)"></ncrs-icon>
-              </ncrs-toggle>
+              <div>
+                <p class="label label-xs label-eyedropper">Eyedropper</p>
+                <ncrs-toggle ?toggled=${eyedropper} @click=${this._toggleEyedropper} class="side-button side-right">
+                  <ncrs-icon slot="off" icon="eyedropper" color="var(--icon-color)"></ncrs-icon>
+                  <ncrs-icon slot="on" icon="eyedropper" color="var(--icon-color-active)"></ncrs-icon>
+                </ncrs-toggle>
+              </div>
             </div>
             <button class="menu-arrow menu-arrow-right" @click=${this._scrollToToggles}>
               <ncrs-icon icon="arrow-right" color="rgba(255, 255, 255, 0.2)"></ncrs-icon>
