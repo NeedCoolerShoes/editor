@@ -42,7 +42,7 @@ const KEYBINDS = {
   "^+o": "toggleBaseGrid",
   "+f": "toggleBackfaceCulling",
   "^+f": "toggleGridCulling",
-  "F2": "renameProject",
+  "f2": "renameProject",
 }
 
 function checkKeybinds(event) {
@@ -76,6 +76,9 @@ function setupKeybinds(ui, editor) {
     if (checkKeybinds(event)) {
       event.preventDefault();
     }
+
+    console.log(checkKeybinds(event))
+
     switch(checkKeybinds(event)) {
       case "pen":
         if (editor.currentTool.properties.id === "pen") {
@@ -187,9 +190,10 @@ function setupKeybinds(ui, editor) {
         editor.toggleGridCulling();
         break;
       case "renameProject":
-        if (this.ui.layout instanceof NCRSUIDesktopLayout) {
-          this.ui.layout.projectTabBar.renameTab();
+        if (ui.layout instanceof NCRSUIDesktopLayout) {
+          ui.layout.projectTabBar.renameTab();
         }
+        break;
       }
   });
 }

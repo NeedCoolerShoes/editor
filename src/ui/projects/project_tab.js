@@ -286,7 +286,9 @@ class ProjectTab extends LitElement {
   }
 
   focusName() {
-    this.renderRoot.getElementById("name").select();
+    const name = this.renderRoot.getElementById("name");
+    name.innerText = "";
+    name.focus();
   }
 
   select() {
