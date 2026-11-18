@@ -125,6 +125,12 @@ const STYLES = css`
     gap: 0.5rem;
   }
 
+  #top .right {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
   #bottom {
     position: relative;
     display: flex;
@@ -677,14 +683,8 @@ class NCRSUIMobileLayout extends BaseLayout {
               <ncrs-icon title="Switch to dark mode." icon="dark-mode" color="var(--icon-color)" class="light"></ncrs-icon>
             </button>
           </div>
-          <div class="center">
-            <button id="projectsButton" @click=${this._showProjectsDrawer}>${projectsCount}</button>
-            <span>|</span>
-            <button id="addProjectButton" @click=${this._addProject}>
-              <ncrs-icon icon="add" color="var(--icon-color)"></ncrs-icon>
-            </button>
-          </div>
           <div class="right">
+            <button id="projectsButton" @click=${this._showProjectsDrawer}>${projectsCount}</button>
             ${this._historyButtons()}
           </div>
         </div>
