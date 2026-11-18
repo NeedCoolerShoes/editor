@@ -56,6 +56,22 @@ class BaseLayout extends LitElement {
     } else {
       this.warningManager.remove("blend-enabled");
     }
+
+    const baseVisible = this.editor.config.get("baseVisible", false);
+    const overlayVisible = this.editor.config.get("overlayVisible", false);
+
+    if (!baseVisible && !overlayVisible) {
+      this.warningManager.add("model-visible", "overlay", "Both the base and overlay layers of the model are currently toggled off.");
+    } else {
+      this.warningManager.remove("model-visible");
+    }
+
+    const pv = this.editor.config.get("partVisibility", {});
+    if (!pv.head && !pv.arm_left && !pv.torso && !pv.arm_right && !pv.leg_left && !pv.leg_right) {
+      this.warningManager.add("part-visible", "base", "All parts of the model are currently toggled off.");
+    } else {
+      this.warningManager.remove("part-visible");
+    }
   }
 
   #setupEvents() {
@@ -73,6 +89,18 @@ class BaseLayout extends LitElement {
     });
 
     this.editor.toolConfig.addEventListener("blend-change", () => {
+      this.#updateWarning();
+    });
+
+    this.editor.config.addEventListener("baseVisible-change", () => {
+      this.#updateWarning();
+    });
+
+    this.editor.config.addEventListener("overlayVisible-change", () => {
+      this.#updateWarning();
+    });
+
+    this.editor.config.addEventListener("partVisibility-change", () => {
       this.#updateWarning();
     });
   }
