@@ -104,7 +104,7 @@ class BucketTool extends BaseTool {
       const width = texture.canvas.width;
       const height = texture.canvas.height;
       let queue_length;
-      let previous_queue_legth;
+      let previous_queue_length;
 
       for (let i = 0; i<((box_width*box_height*2)+(box_width*box_depth*2)+(box_height*box_depth*2)); i++) {
         queue_length = queue.length;
@@ -152,10 +152,10 @@ class BucketTool extends BaseTool {
             this.UV(y-1>=0&&!((y==(offset_y)||y==(offset_y+box_depth))), { x, y: y - 1 },texture,old_color,queue);
           }
         }
-        if (previous_queue_legth === queue.length){
+        if (previous_queue_length === queue.length){
           break;
         }
-        previous_queue_legth = queue.length;
+        previous_queue_length = queue.length;
       }
       for (let i = 0; i < queue.length; i++) {
         texture.putPixel({ x:queue[i].x, y:queue[i].y }, color());
