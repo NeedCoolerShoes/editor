@@ -21,6 +21,7 @@ import DeleteLayerEntry from "./history/entries/delete_layer_entry.js";
 import ReorderLayersEntry from "./history/entries/reorder_layers_entry.js";
 import MergeLayersEntry from "./history/entries/merge_layers_entry.js";
 import CloneLayerEntry from "./history/entries/clone_layer_entry.js";
+import UpdateLayerFiltersEntry from "./history/entries/update_layer_filters_entry.js";
 import Config from "./config.js";
 
 import imgFacingIndicator from "../../assets/images/facing-indicator.svg";
@@ -452,8 +453,12 @@ class Editor extends LitElement {
     const source = layers.getSelectedLayer();
     const target = layers.getLayerAtIndex(layers.selectedLayerIndex - 1);
 
+    this.requestUpdate();
     this.history.add(
-      new MergeLayersEntry(this.layers, target, source)
+      new GroupedEntry(
+        new MergeLayersEntry(this.layers, target, source),
+        new UpdateLayerFiltersEntry(this.layers, target, [], false)
+      )
     );
   }
 
