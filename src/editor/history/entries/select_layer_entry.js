@@ -12,7 +12,7 @@ class SelectLayerEntry extends BaseEntry {
   stacking = true;
 
   onPerform() {
-    this.oldLayerIndex = this.layers.selectedLayerIndex;
+    this.oldLayerIndex = this.layers.getSelectedLayerIndex();
     
     if (this.index != undefined) {
       this._selectLayer(this.index);
@@ -30,10 +30,10 @@ class SelectLayerEntry extends BaseEntry {
   }
 
   onRevert() {
-    this.layers.selectLayer(this.oldLayerIndex);
+    this._selectLayer(this.oldLayerIndex);
   }
 
-  _selectLayer(index) {    
+  _selectLayer(index) {   
     this.layers.selectLayer(index);
   }
 }
