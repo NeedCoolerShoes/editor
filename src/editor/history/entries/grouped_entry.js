@@ -14,7 +14,7 @@ class GroupedEntry extends BaseEntry {
   }
 
   onRevert() {
-    this.entries.forEach(entry => {
+    this.entries.reverse().forEach(entry => {
       entry.revert();
     });
   }
