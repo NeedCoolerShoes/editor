@@ -282,7 +282,9 @@ const NAMED_COLORS = {
   rustboro: '#27d8e2',
   wulfian: '#ffbc03',
   dragon: '#5a782a',
-  kittykay: '#f459bf'
+  kittykay: '#f459bf',
+  toast: '#75bb5a',
+  geegaz: '#76428a',
 };
 
 export default NAMED_COLORS;
