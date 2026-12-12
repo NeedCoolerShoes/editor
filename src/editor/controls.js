@@ -203,16 +203,15 @@ class Controls {
     this.lastPart = this.part;
   }
 
-  onPointerUp() {
-    if (this.drawOnPointerUp) {
-      this.handleIntersects(this.pointer);
-    }
-    
+  onPointerUp(event) {
+    this.handleIntersects(this.pointer, this.drawOnPointerUp);
+
     if (!this.failedCheck && (this.drawing || this.drawOnPointerUp)) {
       this.editor.toolUp();
     }
 
     this.resetVariables();
+    this.setPointer(event.offsetX, event.offsetY);
   }
 
   onKeyDown(event) {
