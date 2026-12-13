@@ -99,6 +99,21 @@ class RecentColorPaletteTab extends Tab {
       .color.light:focus-visible {
         border: black solid 1px;
       }
+
+      #remove::part(button) {
+        box-sizing: border-box;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      #remove ncrs-icon {
+        display: block;
+        width: 0.75rem;
+        height: 0.75rem;
+      }
     `
   ]
 
@@ -137,6 +152,8 @@ class RecentColorPaletteTab extends Tab {
     });
     this.setDarkened(this.colors.length < 1);
 
+    const hasColor = this.colors.includes(this.colorPicker.getColor().hex().toLowerCase());
+
     return html`
       <div id="main">
         <div id="palette" part="palette">
@@ -144,6 +161,9 @@ class RecentColorPaletteTab extends Tab {
         </div>
         <div id="options">
           <ncrs-palette-scale-selector id="scale" scale=14 @update=${this._onScaleUpdate}></ncrs-palette-scale-selector>
+          <ncrs-button id="remove" ?disabled=${!hasColor} @click=${this._removeSelected}>
+            <ncrs-icon icon="remove" color="var(--text-color)"></ncrs-icon>
+          </ncrs-button>
         </div>
       </div>
     `;
@@ -160,6 +180,32 @@ class RecentColorPaletteTab extends Tab {
 
     this.ui.persistence.set("recentPalette", this.colors);
     this.requestUpdate();
+  }
+
+  removeColor(color) {
+    const colors = [...this.ui.persistence.get("recentPalette", [])];
+
+    if (!colors.includes(color)) { return; }
+
+    const index = colors.indexOf(color);
+    const lastIndex = colors.length - 1;
+
+    let nextIndex = index;
+    if (index == lastIndex) {
+      nextIndex -= 1;
+    } else {
+      nextIndex += 1;
+    }
+
+    colors.splice(index, 1);
+
+    this.colors = colors;
+    this.ui.persistence.set("recentPalette", this.colors);
+    this.requestUpdate();
+  }
+
+  _removeSelected() {
+    this.removeColor(this.colorPicker.getColor().hex().toLowerCase());
   }
 
   _loadColors() {
