@@ -1,7 +1,9 @@
 import Color from "color";
 import { BaseTool } from "../base_tool.js";
+import CanvasHelper from "../canvas_helper.js";
 
 const TRANSPARENT_COLOR = new Color("#000000").alpha(0);
+const BLACK_COLOR = new Color("#000000");
 
 class BucketTool extends BaseTool {
   constructor(config) {
@@ -20,14 +22,22 @@ class BucketTool extends BaseTool {
   replaceColor = false;
   lastPart;
   lastFace;
+  visitMask = new CanvasHelper();
+  eraseOverride = false;
   _unsetEraseOnUp = false;
 
   down(toolData) {
+    this.eraseOverride = false
+
     this._checkErase(toolData);
+    this.visitMask.clear();
 
     const texture = toolData.texture;
     const point = toolData.getCoords();
-    const color = this.config.get("bucketErase", false) ? () => TRANSPARENT_COLOR : this.config.getColor.bind(this.config);
+
+    const erase = this.config.get("bucketErase", false) || this.eraseOverride;
+
+    const color = erase ? () => TRANSPARENT_COLOR : this.config.getColor.bind(this.config);
     const old_color = toolData.texture.getPixel({ x: point.x, y: point.y });
     const limbs = {
       "head_inner": [8, 8, 8, 0, 0],
@@ -71,33 +81,30 @@ class BucketTool extends BaseTool {
   }
 
   move(toolData) {
-    this._checkErase(toolData);
     const texture = toolData.texture;
     return texture.toTexture();
   }
 
-  up() {
-    super.up();
-
-    if (this._unsetEraseOnUp) {
-      this.config.set("bucketErase", false);
-      this._unsetEraseOnUp = false;
-    }
-  }
-
   draw_replace_color(texture, color, old_color){
+    const erase = this.config.get("bucketErase", false) || this.eraseOverride;
+    const blend = this.config.get("blendAlpha", true) && !erase;
+
     const width = 64;
     const height = 64;
     for (let x = 0; x < width; x++) {
       for (let y = 0; y < height; y++) {
         if (this.colorsMatch(texture.getPixel({ x, y }), old_color) && (((x+8)%32>=16&&y>=0&&y<=7) || (y>=8&&y<=15) || (x>=4&&x<=11&&y>=16) || (x>=20&&x<=35&&y>=16&&y<=35) || (x>=44&&x<=51&&y>=16&&y<=35) || (x>=0&&x<=55&&y>=20&&y<=31) || (x>=0&&x<=55&&y>=36&&y<=47) || ((x+4)%16>=8&&y>=48) || y>=52 )) {
-          texture.putPixel({ x, y }, color());
+          texture.putPixel({ x, y }, color(), blend, this.visitMask);
+          this.visitMask.putPixel({ x, y }, BLACK_COLOR, false);
         }
       }
     }
   }
 
   draw_box_uv([box_width, box_height, box_depth, offset_x, offset_y], texture, point, color, old_color) {
+    const erase = this.config.get("bucketErase", false) || this.eraseOverride;
+    const blend = this.config.get("blendAlpha", true) && !erase;
+
     if (this.isInArea(point, offset_x+box_depth, offset_y, offset_x+box_depth+(2*box_width)-1, offset_y+box_depth+box_height-1)||this.isInArea(point, offset_x, offset_y+box_depth, offset_x+(2*(box_depth+box_width))-1, offset_y+box_depth+box_height-1)) {
       const queue = [point];
       const visited = new Set();
@@ -158,7 +165,8 @@ class BucketTool extends BaseTool {
         previous_queue_length = queue.length;
       }
       for (let i = 0; i < queue.length; i++) {
-        texture.putPixel({ x:queue[i].x, y:queue[i].y }, color());
+        texture.putPixel({ x:queue[i].x, y:queue[i].y }, color(), blend, this.visitMask);
+        this.visitMask.putPixel({ x:queue[i].x, y:queue[i].y }, BLACK_COLOR, false);
       }
     }
   }
@@ -188,11 +196,9 @@ class BucketTool extends BaseTool {
   }
 
   _checkErase(toolData) {
-    if (this._unsetEraseOnUp || this.config.get("bucketErase", false)) return;
     if (toolData.button !== 2) return;
 
-    this.config.set("bucketErase", true);
-    this._unsetEraseOnUp = true;
+    this.eraseOverride = true;
   }
 }
 

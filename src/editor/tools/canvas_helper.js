@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import Color from "color";
 import { IMAGE_HEIGHT, IMAGE_WIDTH } from "../../constants.js";
+import { alphaBlend } from "../../helpers.js";
 
 class CanvasHelper {
   constructor() {
@@ -56,7 +57,7 @@ class CanvasHelper {
       return;
     };
 
-    const color = blendAlpha ? this.getPixel(point).mix(newColor, newColor.alpha()) : newColor;
+    const color = blendAlpha ? alphaBlend(this.getPixel(point), newColor) : newColor;
 
     this.data[point.x * 4 + 0 + point.y * IMAGE_WIDTH * 4] = color.red();
     this.data[point.x * 4 + 1 + point.y * IMAGE_WIDTH * 4] = color.green();

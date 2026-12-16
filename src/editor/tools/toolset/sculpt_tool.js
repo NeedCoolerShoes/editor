@@ -66,40 +66,40 @@ class SculptTool extends BrushBaseTool {
 
     if (point.x >= 32 && point.x <= 64 && point.y >= 0 && point.y <= 15 && !flatten && alphaIsZero) {
       // Head
-      this.draw(texture, part, point, getColor(-32, 0), toolData.variant, false);
+      this.draw(texture, part, point, getColor(-32, 0), toolData.variant, false, true);
     }
     else if (point.x >= 0 && point.x <= 55 && point.y >= 32 && point.y <= 47 && !flatten && alphaIsZero) {
       // Right Arm, Right Leg and Torso
-      this.draw(texture, part, point, getColor(0, -16), toolData.variant, false);
+      this.draw(texture, part, point, getColor(0, -16), toolData.variant, false, true);
     }
     else if (point.x >= 0 && point.x <= 15 && point.y >= 48 && point.y <= 63 && !flatten && alphaIsZero) {
       // Left Leg
-      this.draw(texture, part, point, getColor(16, 0), toolData.variant, false);
+      this.draw(texture, part, point, getColor(16, 0), toolData.variant, false, true);
     }
     else if (point.x >= 48 && point.x <= 63 && point.y >= 48 && point.y <= 63 && !flatten && alphaIsZero) {
       // Left Arm
-      this.draw(texture, part, point, getColor(-16, 0), toolData.variant, false);
+      this.draw(texture, part, point, getColor(-16, 0), toolData.variant, false, true);
     }
 
     else if (point.x >= 32 && point.x <= 64 && point.y >= 0 && point.y <= 15 && flatten && !alphaIsZero) {
       // Head
-      this.draw(texture, part, { x: point.x-32, y: point.y }, getColor2, toolData.variant, false);
-      this.draw(texture, part, point, new Color(0).alpha(0), toolData.variant, false);
+      this.draw(texture, part, { x: point.x-32, y: point.y }, getColor2, toolData.variant, false, true);
+      this.draw(texture, part, point, new Color(0).alpha(0), toolData.variant, false, true);
     }
     else if (point.x >= 0 && point.x <= 55 && point.y >= 32 && point.y <= 47 && flatten && !alphaIsZero) {
       // Right Arm, Right Leg and Torso
-      this.draw(texture, part, { x: point.x, y: point.y-16 }, getColor2, toolData.variant, false);
-      this.draw(texture, part, point, new Color(0).alpha(0), toolData.variant, false);
+      this.draw(texture, part, { x: point.x, y: point.y-16 }, getColor2, toolData.variant, false, true);
+      this.draw(texture, part, point, new Color(0).alpha(0), toolData.variant, false, true);
     }
     else if (point.x >= 0 && point.x <= 15 && point.y >= 48 && point.y <= 63 && flatten && !alphaIsZero) {
       // Left Leg
-      this.draw(texture, part, { x: point.x+16, y: point.y }, getColor2, toolData.variant, false);
-      this.draw(texture, part, point, new Color(0).alpha(0), toolData.variant, false);
+      this.draw(texture, part, { x: point.x+16, y: point.y }, getColor2, toolData.variant, false, true);
+      this.draw(texture, part, point, new Color(0).alpha(0), toolData.variant, false, true);
     }
     else if (point.x >= 48 && point.x <= 63 && point.y >= 48 && point.y <= 63 && flatten && !alphaIsZero) {
       // Left Arm
-      this.draw(texture, part, { x: point.x-16, y: point.y }, getColor2, toolData.variant, false);
-      this.draw(texture, part, point, new Color(0).alpha(0), toolData.variant, false);
+      this.draw(texture, part, { x: point.x-16, y: point.y }, getColor2, toolData.variant, false, true);
+      this.draw(texture, part, point, new Color(0).alpha(0), toolData.variant, false, true);
     }
 
     return texture.toTexture();

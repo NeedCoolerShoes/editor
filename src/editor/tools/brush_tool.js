@@ -34,7 +34,9 @@ class BrushBaseTool extends BaseTool {
     this.visitMask.clear();
   }
 
-  draw(texture, part, point, color, variant, line = true, replace = false) {
+  draw(texture, part, drawPoint, color, variant, line = true, replace = false) {
+    const point = new Vector2(drawPoint.x, drawPoint.y);
+
     if (this.lastDrawnAt.equals(point)) {
       return;
     }

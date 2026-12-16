@@ -18,6 +18,7 @@ class BucketToolConfig extends BaseToolConfig {
     super(config, {
       camo: {type: "toggle", icon: "camo", title: "Toggle camo\nRandomly lightens and darkens the current color"},
       blend: {type: "toggle", icon: "blend", title: "Toggle blend\nRandomly selects colors from the blend palette"},
+      blendAlpha: {type: "toggle", icon: "alpha", title: "Blend Alpha\nDrawing with a transparent pixel mixes the color rather than replacing it. This is how typical drawing programs tend to behave."},
       bucketErase: {type: "toggle", icon: "eraser", title: "Toggle erase mode"},
       fillStyle: {
         type: "select",
@@ -63,6 +64,7 @@ class BucketToolConfig extends BaseToolConfig {
             <div class="group-sm">
               ${this._camoControl()}
               ${this._blendControl()}
+              ${this._blendAlphaControl()}
               ${this._bucketEraseControl()}
             </div>
           </div>
@@ -84,6 +86,7 @@ class BucketToolConfig extends BaseToolConfig {
           <div class="group-sm">
             ${this._camoControl()}
             ${this._blendControl()}
+            ${this._blendAlphaControl()}
             ${this._bucketEraseControl()}
           </div>
         </div>

@@ -77,7 +77,7 @@ class ShadeTool extends BrushBaseTool {
       return color;
     }
 
-    this.draw(texture, toolData.parts[0], point, getColor, toolData.variant);
+    this.draw(texture, toolData.parts[0], point, getColor, toolData.variant, true, true);
 
     this._lastPixel = pointStr;
   }

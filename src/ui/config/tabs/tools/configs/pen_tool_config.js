@@ -28,6 +28,7 @@ class PenToolConfig extends BaseToolConfig {
       mirror: {type: "toggle", icon: "mirror", title: "Toggle mirror\nMirrors the stroke across the skin"},
       camo: {type: "toggle", icon: "camo", title: "Toggle camo\nRandomly lightens and darkens the current color"},
       blend: {type: "toggle", icon: "blend", title: "Toggle blend\nRandomly selects colors from the blend palette"},
+      blendAlpha: {type: "toggle", icon: "alpha", title: "Blend Alpha\nDrawing with a transparent pixel mixes the color rather than replacing it. This is how typical drawing programs tend to behave."},
     }, mobile);
     this.tool = new PenTool(config);
   }
@@ -52,6 +53,7 @@ class PenToolConfig extends BaseToolConfig {
             ${this._mirrorControl()}
             ${this._camoControl()}
             ${this._blendControl()}
+            ${this._blendAlphaControl()}
           </div>
         </div>
         <p class="description">${this.tool.properties.description}</p>
@@ -68,6 +70,7 @@ class PenToolConfig extends BaseToolConfig {
             ${this._mirrorControl()}
             ${this._camoControl()}
             ${this._blendControl()}
+            ${this._blendAlphaControl()}
           </div>
         </div>
         <div>

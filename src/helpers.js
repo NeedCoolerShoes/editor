@@ -80,4 +80,19 @@ function nonPolyfilledCtx(ctx) {
   return ctx.__withoutSideEffects;
 }
 
-export {clamp, camelize, colorToObject, objectToColor, getRandomInt, pickFromArray, getFocusedElement, download, isKeybindIgnored, genUUID, nonPolyfilledCtx, isIOS};
+function alphaBlend(color1, color2) {
+  const canvas = new OffscreenCanvas(1, 1);
+  const ctx = nonPolyfilledCtx(canvas.getContext("2d"));
+
+  ctx.fillStyle = color1.hexa();
+  ctx.fillRect(0, 0, 1, 1);
+
+  ctx.fillStyle = color2.hexa();
+  ctx.fillRect(0, 0, 1, 1);
+
+  const data = ctx.getImageData(0, 0, 1, 1).data;
+
+  return new Color({r: data[0], g: data[1], b: data[2]}).alpha(data[3] / 255);
+}
+
+export {clamp, camelize, colorToObject, objectToColor, getRandomInt, pickFromArray, getFocusedElement, download, isKeybindIgnored, genUUID, nonPolyfilledCtx, isIOS, alphaBlend};
