@@ -285,6 +285,7 @@ const NAMED_COLORS = {
   kittykay: '#f459bf',
   toast: '#75bb5a',
   geegaz: '#76428a',
+  looshable: '#ff1808',
 };
 
 export default NAMED_COLORS;

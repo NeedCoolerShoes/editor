@@ -17,7 +17,6 @@ class ShadeTool extends BrushBaseTool {
     });
   }
 
-  _visited = new Set();
   _lastPixel = "";
   _unsetLightenOnUp = false;
 
@@ -38,7 +37,6 @@ class ShadeTool extends BrushBaseTool {
   up() {
     super.up();
 
-    this._visited.clear();
     this._lastPixel = "";
     
     if (this._unsetLightenOnUp) {
@@ -57,13 +55,16 @@ class ShadeTool extends BrushBaseTool {
     const shadeStyle = this.config.get("shadeStyle", "lighten");
     const lighten = !this.config.get("shadeLighten", false);
 
+    if (!shadeOnce) {
+      this.visitMask.clear();
+    }
+
     const pointStr = `${point.x}:${point.y}`;
-    if (shadeOnce && this._visited.has(pointStr)) { return; }
     if (this._lastPixel === pointStr) { return; }
 
     function getColor(point) {
       let color = texture.getPixel(point);
-      
+
       if (shadeStyle === "saturate") {
         const scalar = 0.01;
         color = lighten ? color.saturate(force * scalar) : color.desaturate(force * scalar);
@@ -78,7 +79,6 @@ class ShadeTool extends BrushBaseTool {
 
     this.draw(texture, toolData.parts[0], point, getColor, toolData.variant);
 
-    this._visited.add(pointStr);
     this._lastPixel = pointStr;
   }
 

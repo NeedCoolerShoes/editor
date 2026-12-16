@@ -78,11 +78,13 @@ import imgIconArrowUp from "../../../assets/images/icons/misc/arrow-up.svg";
 import imgIconArrowDown from "../../../assets/images/icons/misc/arrow-down.svg";
 import imgIconInvisible from "../../../assets/images/icons/misc/invisible.svg";
 import imgIconGlobe from "../../../assets/images/icons/modifiers/globe.svg";
+import imgIconAlpha from "../../../assets/images/icons/modifiers/alpha.svg";
 
 const ICON_MAP = {
   "add": imgIconAdd,
   "arrow-left": imgArrowLeft,
   "arrow-right": imgArrowRight,
+  "alpha": imgIconAlpha,
   "backface-culling": imgIconBackfaceCulling,
   "base-grid": imgIconBaseGrid,
   "base": imgIconBase,

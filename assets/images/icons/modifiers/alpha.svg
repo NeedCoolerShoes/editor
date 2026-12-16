@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="1000"
+   height="1000"
+   viewBox="0 0 264.58331 264.58333"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="alpha.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#4f4f4f"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#4f4f4f"
+     inkscape:document-units="px"
+     inkscape:zoom="0.24781474"
+     inkscape:cx="-86.758359"
+     inkscape:cy="665.81996"
+     inkscape:window-width="1920"
+     inkscape:window-height="1128"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1"
+     showgrid="false" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-124.61875,-95.51458)">
+    <path
+       d="m 218.42997,356.45449 q -41.44068,0 -67.85341,-32.33283 -25.95735,-32.78822 -25.95735,-95.63232 0,-63.75488 25.50196,-96.5431 25.50195,-32.788225 69.67497,-32.788225 27.77891,0 44.17303,10.474015 16.39411,10.01862 27.32352,25.50195 h 1.82156 l 6.37549,-31.87744 h 58.29018 v 172.59357 q 0,15.02794 5.4647,20.49264 5.4647,5.4647 12.75098,5.4647 3.18774,0 7.28627,-0.45539 4.09853,-0.91078 5.92009,-1.82157 v 51.00391 q -3.18774,1.82157 -13.20636,3.64313 -10.01863,2.27696 -17.76029,2.27696 -22.7696,0 -36.88675,-8.19705 -14.11715,-8.19706 -22.31421,-29.14509 h -4.55392 q -10.47402,15.93872 -30.05587,26.86813 -19.12647,10.47401 -45.99459,10.47401 z m 24.13577,-54.19164 q 28.23431,0 39.16371,-16.39412 11.3848,-16.39411 11.3848,-52.37008 v -5.4647 q 0,-35.97597 -10.9294,-55.55782 -10.47402,-20.03725 -39.61911,-20.03725 -25.50195,0 -36.88675,20.03725 -10.92941,19.58185 -10.92941,56.4686 0,73.31812 47.81616,73.31812 z"
+       id="text1"
+       style="font-weight:bold;font-size:455.392px;line-height:1;font-family:Lato;-inkscape-font-specification:'Lato Bold';letter-spacing:0px;stroke-width:432.719;stroke-linecap:square;stroke-miterlimit:2.8;paint-order:stroke markers fill"
+       aria-label="α" />
+  </g>
+</svg>

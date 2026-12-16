@@ -18,6 +18,11 @@ class CanvasHelper {
     this._refreshData();
   }
 
+  clear() {
+    this.context.clearRect(0, 0, IMAGE_WIDTH, IMAGE_HEIGHT);
+    this._refreshData();
+  }
+
   render() {
     // Mitigate issue with context filter polyfill merging
     // pixels with putImageData rather than replacing them
@@ -46,7 +51,13 @@ class CanvasHelper {
     return new Color(color).alpha(alpha / 255);
   }
 
-  putPixel(point, color) {
+  putPixel(point, newColor, blendAlpha = true, exclusionMask = undefined) {
+    if (exclusionMask?.getPixel(point).alpha() > 0) {
+      return;
+    };
+
+    const color = blendAlpha ? this.getPixel(point).mix(newColor, newColor.alpha()) : newColor;
+
     this.data[point.x * 4 + 0 + point.y * IMAGE_WIDTH * 4] = color.red();
     this.data[point.x * 4 + 1 + point.y * IMAGE_WIDTH * 4] = color.green();
     this.data[point.x * 4 + 2 + point.y * IMAGE_WIDTH * 4] = color.blue();
@@ -54,7 +65,7 @@ class CanvasHelper {
   }
 
   // https://zingl.github.io/bresenham.html
-  putLine(color, x0, y0, x1, y1) {
+  putLine(color, blendAlpha = true, x0, y0, x1, y1, exclusionMask = undefined) {
     let dx = Math.abs(x1 - x0);
     let sx = x0 < x1 ? 1 : -1;
     let dy = -Math.abs(y1 - y0);
@@ -63,7 +74,7 @@ class CanvasHelper {
     let e2;
 
     while (true) {
-      this.putPixel({ x: x0, y: y0 }, color);
+      this.putPixel({ x: x0, y: y0 }, color, blendAlpha, exclusionMask);
 
       if (x0 == x1 && y0 == y1) {
         break;

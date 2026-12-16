@@ -26,6 +26,7 @@ const VALUE_MAP = {
   bucketErase: {default: false, persistence: true},
   sculptFlatten: {default: false, persistence: true},
   sculptGlobal: {default: true, persistence: true},
+  blendAlpha: {default: true, persistence: true},
 }
 
 class ToolConfig extends Config {

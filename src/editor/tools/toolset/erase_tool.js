@@ -23,7 +23,7 @@ class EraseTool extends BrushBaseTool {
     const color = this._transparentColor;
 
     this.cursor = point;
-    this.draw(texture, part, point, color, toolData.variant);
+    this.draw(texture, part, point, color, toolData.variant, true, true);
 
     return texture.toTexture();
   }
@@ -33,7 +33,8 @@ class EraseTool extends BrushBaseTool {
     const part = toolData.parts[0];
     const point = toolData.getCoords();
     const color = this._transparentColor;
-    this.draw(texture, part, point, color, toolData.variant);
+    
+    this.draw(texture, part, point, color, toolData.variant, true, true);
 
     return texture.toTexture();
   }
