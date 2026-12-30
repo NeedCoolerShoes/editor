@@ -32,6 +32,7 @@ class BrushBaseTool extends BaseTool {
   up() {
     this.reset = true;
     this.visitMask.clear();
+    this.lastDrawnAt = new Vector2(-1, -1);
   }
 
   draw(texture, part, drawPoint, color, variant, line = true, replace = false) {
