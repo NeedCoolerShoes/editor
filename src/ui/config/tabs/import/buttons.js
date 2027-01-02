@@ -1,76 +1,91 @@
 import { css, html, LitElement } from "lit";
 import ReferenceImageManager from "./reference_image";
 import MinecraftImport from "./minecraft";
+import StickyNoteManager from "./sticky_note";
 
 class ImportTabButtons extends LitElement {
   static styles = css`
-      #buttons {
-        display: flex;
-        flex-direction: column;
-        flex-basis: 0;
-        padding: 0.5rem;
-        background-color: #1A1A1A;
-      }
+    #buttons {
+      display: flex;
+      flex-direction: column;
+      flex-basis: 0;
+      padding: 0.5rem;
+      background-color: #1A1A1A;
+    }
 
-      ncrs-button {
-        text-align: center;
-        font-size: large;
-        font-weight: bold;
-      }
+    ncrs-button {
+      text-align: center;
+      font-size: large;
+      font-weight: bold;
+    }
 
-      ncrs-button::part(button) {
-        padding-top: 0.25rem;
-        padding-bottom: 0.25rem;
-      }
+    ncrs-button::part(button) {
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+    }
 
-      ncrs-button ncrs-icon {
-        width: 24px;
-        height: 24px;
-      }
+    ncrs-button ncrs-icon {
+      width: 18px;
+      height: 18px;
+    }
 
-      hr {
-        width: 100%;
-        border-color: #494C4E;
-        margin-bottom: 0.75rem;
-        box-sizing: border-box;
-      }
+    hr {
+      width: 100%;
+      border-color: #494C4E;
+      margin-bottom: 0.75rem;
+      box-sizing: border-box;
+    }
 
-      input {
-        font-size: medium;
-        margin-bottom: 0.25rem;
-        flex-grow: 1;
-        box-sizing: border-box;
-        color: white;
-        background-color: #131315;
-        border-style: solid;
-        border-width: 0px;
-        border-radius: 4px;
-        box-shadow: 0 0 0 2px #313436;
-        padding-left: 0.25rem;
-      }
+    input {
+      font-size: medium;
+      margin-bottom: 0.25rem;
+      flex-grow: 1;
+      box-sizing: border-box;
+      color: white;
+      background-color: #131315;
+      border-style: solid;
+      border-width: 0px;
+      border-radius: 4px;
+      box-shadow: 0 0 0 2px #313436;
+      padding-left: 0.25rem;
+    }
 
-      #import-username {
-        position: relative;
-      }
+    #import-username {
+      position: relative;
+    }
 
-      #import-username:after {
-        --height: 10px;
-        content: "";
-        width: 0;
-        height: 0;
-        border-left: var(--height) solid transparent;
-        border-right: var(--height) solid transparent;
-        border-top: var(--height) solid #131315;
-        position: absolute;
-        z-index: 99;
-        left: 50%;
-        top: -5px;
-        margin-left: calc(var(--height) * -1);
-      }
+    #import-username:after {
+      --height: 10px;
+      content: "";
+      width: 0;
+      height: 0;
+      border-left: var(--height) solid transparent;
+      border-right: var(--height) solid transparent;
+      border-top: var(--height) solid #131315;
+      position: absolute;
+      z-index: 99;
+      left: 50%;
+      top: -5px;
+      margin-left: calc(var(--height) * -1);
+    }
 
-      .hidden {
-        display: none;
-      }
+    .hidden {
+      display: none;
+    }
+
+    #window-buttons {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    #reference-image {
+      flex-grow: 1;
+    }
+
+    #sticky-note::part(button) {
+      padding-left: 0.25rem;
+      padding-right: 0.25rem;
+    }
   `;
 
   constructor(ui, editor) {
@@ -80,6 +95,7 @@ class ImportTabButtons extends LitElement {
     this.editor = editor;
 
     this.referenceImages = new ReferenceImageManager(this.editor);
+    this.stickyNotes = new StickyNoteManager(this.editor);
 
     this.pngFileInput = this._createFileInput();
     this.ncrsFileInput = this._createFileInput();
@@ -112,7 +128,12 @@ class ImportTabButtons extends LitElement {
         <ncrs-button part="ncrs-import" @click=${this.ncrsOpen} title="Import a .ncrs project file.">Import Project from File (.ncrs)</ncrs-button>
         <div part="reference-image">
           <hr>
-          <ncrs-button @click=${this.referenceImageOpen} title="Add a reference image.">Add Reference Image</ncrs-button>
+          <div id="window-buttons">
+            <ncrs-button id="reference-image" @click=${this.referenceImageOpen} title="Add a reference image.">Add Reference Image</ncrs-button>
+            <ncrs-button id="sticky-note" @click=${this.addStickyNote} title="Add a sticky note.">
+              <ncrs-icon icon="sticky-note" color="var(--text-color)"></ncrs-icon>
+            </ncrs-button>
+          </div>
         </div>
       </div>`;
   }
@@ -130,6 +151,10 @@ class ImportTabButtons extends LitElement {
   referenceImageOpen() {
     this.referenceFileInput.value = null;
     this.referenceFileInput.click();
+  }
+
+  addStickyNote() {
+    this.stickyNotes.addNew();
   }
 
   _pngFileRead(event) {

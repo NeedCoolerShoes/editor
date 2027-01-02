@@ -79,6 +79,7 @@ import imgIconArrowDown from "../../../assets/images/icons/misc/arrow-down.svg";
 import imgIconInvisible from "../../../assets/images/icons/misc/invisible.svg";
 import imgIconGlobe from "../../../assets/images/icons/modifiers/globe.svg";
 import imgIconAlpha from "../../../assets/images/icons/modifiers/alpha.svg";
+import imgIconStickyNote from "../../../assets/images/icons/misc/sticky-note.svg";
 
 const ICON_MAP = {
   "add": imgIconAdd,
@@ -161,6 +162,7 @@ const ICON_MAP = {
   "arrow-down": imgIconArrowDown,
   "invisible": imgIconInvisible,
   "globe": imgIconGlobe,
+  "sticky-note": imgIconStickyNote,
 }
 
 class Icon extends LitElement {
